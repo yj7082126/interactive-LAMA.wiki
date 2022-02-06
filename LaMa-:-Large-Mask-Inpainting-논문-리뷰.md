@@ -1,6 +1,8 @@
 
 ### Intro
 
+![Intro](lama/lama-1.gif)
+
 **이미지 인페인팅 (주어진 이미지와 (유저가 입력한) '마스크'가 있을때, 마스크로 가려진 부분들을 자연스럽게 유추하는 문제)** 는 이미지 생성뿐만이 아닌, **거시적인 이미지 구조를 '이해'하는** 것을 요구합니다. 
 
 현재 GAN을 통한 이미지 생성이 실제와 분간이 되지 않을 정도록 뛰어난 성능을 보임에도 불구하고, 아직 이미지 인페인팅 문제는 이미지의 대부분을 덮는 마스크나 복잡한 구조의 마스크, 고해상도의 이미지 등의 상황에 대해 제대로 대처를 하지 못하고 있으며, 본 논문의 저자들은 이를 **small receptive field의 문제** 라고 보고 있습니다.
@@ -23,7 +25,7 @@
 
 $$\hat{x}=f_{\theta}(\text{stack}(x \odot m,m))$$
 
-|![FFC구조](/assets/images/lama/lama-2.png)|
+|![FFC구조](lama/lama-2.png)|
 |-|
 |FFC 모델의 전반적인 구조. Local (미시적 요소) / Global (거시적 요소) 로 나뉜 feature들 중에서 Local은 고전적인 convolution을, Global은 Fourier Transformation을 통해 얻은 주파수에서의 convolution을 통해 모델의 이미지 전체에 대한 이해를 돕습니다.|
 
@@ -67,7 +69,7 @@ ffted = torch.complex(ffted[..., 0], ffted[..., 1])
 output = torch.fft.irfftn(ffted, s=ifft_shape_slice, dim=(-2,-1), norm='ortho')
 ```
 
-|![모델구조](/assets/images/lama/lama-3.png)|
+|![모델구조](lama/lama-3.png)|
 |-|
 |모델 전체의 구조. 비교적 간단한 모래시계 모양의 구조를 가집니다.|
 
@@ -111,7 +113,7 @@ output = torch.fft.irfftn(ffted, s=ifft_shape_slice, dim=(-2,-1), norm='ortho')
 
 ***
 
-|![데이터셋 예시](/assets/images/lama/lama-8.png)|
+|![데이터셋 예시](lama/lama-8.png)|
 |-|
 |훈련용 데이터셋 마스크 생성 예시. LaMa는 밑의 두 행처럼 마스크를 생성합니다. 보시는 것처럼 기존보다 더 크고 다양한 면적의 마스크들을 볼 수 있습니다.|
 
@@ -124,7 +126,7 @@ output = torch.fft.irfftn(ffted, s=ifft_shape_slice, dim=(-2,-1), norm='ortho')
 
 ***
 
-|![실험결과](/assets/images/lama/lama-4.png)|
+|![실험결과](lama/lama-4.png)|
 |-|
 |서로 다른 데이터셋과 마스크 종류에 따른 인페인팅 모델들의 결과 비교. LaMa는 거의 모든 결과에 대해 타 모델 대비 우위를 차지하는걸 확인할 수 있습니다.|
 
@@ -133,7 +135,7 @@ output = torch.fft.irfftn(ffted, s=ifft_shape_slice, dim=(-2,-1), norm='ortho')
 LaMa 모델은 실험에서 모델 크기가 몇배는 큰 모델들과의 비교에서도 LPIPS / FID metric면에서 훨씬 좋은 결과를 보여줍니다.
 * 비교 실험에서 metric면에서 (부분적으로) LaMa 보다 나은 모델들이었던 [CoModGAN](https://github.com/zsyzzsoft/co-mod-gan)과 [MADF](https://github.com/MADF-inpainting/Pytorch-MADF)는 LaMA 대비 3~4배는 더 큰 모습을 보이며, segmentation mask를 대상으로 한 실험에서는 LaMa 보다 쳐지는 모습을 보입니다. 
 
-|![FFC 유효성](/assets/images/lama/lama-5.png)|
+|![FFC 유효성](lama/lama-5.png)|
 |-|
 |(훈련에 사용한 입력 해상도보다 큰 해상도의) 고화질 이미지를 대상으로한 인페인팅. FFC를 사용한 LaMa 외의 다른 모델들은 모두 인페인팅 결과가 부정확한 걸 확인할 수 있습니다.|
 
@@ -145,7 +147,7 @@ Ablation Study 결과;
 
 ***
 
-|![부정적 lama 예시](/assets/images/lama/lama-7.png)|
+|![부정적 lama 예시](lama/lama-7.png)|
 |-|
 |부정적인 결과 예시. 인물을 지운 부분에 흐릿한 artifact가 생기는걸 볼 수 있으며, 이는 데이터셋 분포에 포함되어 있지 않던 복잡한 배경 및 마스크 크기 때문입니다.|
 
